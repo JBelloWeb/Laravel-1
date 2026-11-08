@@ -1,53 +1,53 @@
-# Librería Sempere — Parcial 1 (Portales y Comercio Electrónico)
+# Librería Sempere — Parcial 2 (Portales y Comercio Electrónico)
 
-Web dinámica de una librería con:
+Web de una librería con dos partes:
 
-- **Sitio público**: home que presenta el catálogo, listado y detalle de libros (producto a la venta) con reseñas de usuarios, blog de novedades/noticias y login de usuarios.
-- **Panel de administración** (`/admin`): autenticación propia (sin la interfaz/controllers de Laravel) protegida por middleware, con ABM completo de las entradas del blog.
+- **Sitio**: home, listado y detalle de libros con reseñas, blog de novedades, registro e inicio de sesión.
+- **Admin** (`/admin`): ABM de las entradas del blog y listado de usuarios con el detalle de sus compras.
 
-**Alumno:** Juan Ignacio Peralta Bello · **Docente:** Santiago Gallino · **Comisión:** DMW3AP · 2026.
+**Alumno:** Juan Ignacio Peralta Bello · **Docente:** Santiago Gallino · **Comisión:** DWN4AP · 2026.
 
 ## Requisitos
 
 - PHP >= 8.3 (con `pdo_mysql`, `mbstring`, `openssl`, `curl`, `fileinfo`, `zip`)
 - Composer
-- MariaDB/MySQL
-- Conexión a internet (Tailwind CSS v4 se carga por CDN)
+- MySQL o MariaDB
+- Conexión a internet (Tailwind CSS se carga por CDN)
 
 ## Instalación
 
+Crear una base de datos llamada `peraltabello_juan` (utf8mb4) y correr:
+
 ```bash
 composer install
-cp .env.example .env        # y ajustar DB_DATABASE=peraltabello_juan, DB_PORT=3307
+cp .env.example .env
 php artisan key:generate
-php artisan migrate --seed  # crea las tablas y carga los datos de ejemplo
+php artisan migrate --seed
 php artisan storage:link
-php artisan serve           # http://localhost:8000
+php artisan serve
 ```
 
-La base de datos debe llamarse `peraltabello_juan` (utf8mb4).
+El sitio queda en http://localhost:8000. La conexión del `.env.example` usa MySQL en el puerto 3306 con `root` sin contraseña.
 
-## Datos de acceso
+## Usuarios de prueba
 
-| Rol | Email | Contraseña |
-|---|---|---|
-| Administrador | `admin@libreriasempere.test` | `password` |
-| Lectores (reseñas) | `lucia@correo.test` / `martin@correo.test` | `password` |
-
-## Estructura
-
-```
-app/Http/Controllers/        Home, Auth, Books, Posts, Review + Admin/ (ABM)
-app/Http/Middleware/         EnsureUserIsAdmin (alias "admin")
-app/Models/                  User, Book, Post, Category, Publisher, Review
-database/migrations/         users + publishers, books, categories, posts,
-                             category_post, reviews, role en users
-database/seeders/            datos de ejemplo (users, libros, posts, reseñas…)
-resources/views/             layouts (x-layouts.main / .admin), sitio y admin
-routes/web.php               rutas públicas, auth y grupo /admin
-public/css/style.css         estilos propios (complementan Tailwind CDN)
-```
+| Rol | Email | Contraseña | Compras |
+|---|---|---|---|
+| Administrador | `admin@libreriasempere.test` | `password` | — |
+| Cliente | `lucia@correo.test` | `password` | 2 |
+| Cliente | `martin@correo.test` | `password` | 1 |
+| Cliente | `sofia@correo.test` | `password` | 0 |
 
 ## Base de datos
 
-7 tablas: `users`, `publishers`, `books`, `posts`, `categories`, `category_post` (N:N) y `reviews` (N:N users↔books), creadas con migrations y pobladas con seeders.
+- `users`, con rol `admin` o `cliente`
+- `publishers` y `books` (1:N)
+- `posts`, `categories` y `category_post` (N:N)
+- `reviews`: reseñas de los usuarios sobre los libros
+- `orders` y `order_items`: compras de los usuarios, cargadas desde los seeders
+
+## Tests
+
+```bash
+php artisan test
+```
