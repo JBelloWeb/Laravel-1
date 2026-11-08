@@ -68,6 +68,16 @@
                         >Entradas del blog</a>
                     </li>
                     <li>
+                        <a
+                            href="{{ route('admin.users.index') }}"
+                            @class([
+                                'block px-3 py-2 hover-linea',
+                                'bg-white/15' => request()->routeIs('admin.users.*'),
+                            ])
+                            @if (request()->routeIs('admin.users.*')) aria-current="page" @endif
+                        >Usuarios</a>
+                    </li>
+                    <li>
                         <a href="{{ route('index') }}" class="block px-3 py-2 hover-linea">
                             Ver el sitio
                         </a>

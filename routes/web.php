@@ -61,4 +61,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::post('/posts/{id}/eliminar', [\App\Http\Controllers\Admin\PostsController::class, 'destroy'])
         ->whereNumber('id')
         ->name('posts.destroy');
+
+    Route::get('/usuarios', [\App\Http\Controllers\Admin\UsersController::class, 'index'])
+        ->name('users.index');
+    Route::get('/usuarios/{id}', [\App\Http\Controllers\Admin\UsersController::class, 'show'])
+        ->whereNumber('id')
+        ->name('users.show');
 });

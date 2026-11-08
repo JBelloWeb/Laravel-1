@@ -42,6 +42,11 @@
                 </a>
             </li>
             <li>
+                <a href="{{ route('admin.users.index') }}" class="btn-linea px-4 py-2">
+                    Ver usuarios
+                </a>
+            </li>
+            <li>
                 <a href="{{ route('posts.index') }}" class="btn-linea px-4 py-2">
                     Ver el blog público
                 </a>
