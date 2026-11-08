@@ -101,6 +101,13 @@
                     @else
                         <li>
                             <a
+                                href="{{ route('auth.register.form') }}"
+                                class="hover-linea"
+                                @if (request()->routeIs('auth.register.*')) aria-current="page" @endif
+                            >Registrarse</a>
+                        </li>
+                        <li>
+                            <a
                                 href="{{ route('auth.login.form') }}"
                                 class="btn-solido px-4 py-2"
                                 @if (request()->routeIs('auth.login.*')) aria-current="page" @endif
@@ -147,7 +154,10 @@
                         <ul class="flex flex-wrap gap-4 sm:justify-end">
                             <li><a href="{{ route('books.index') }}" class="hover-linea">Catálogo</a></li>
                             <li><a href="{{ route('posts.index') }}" class="hover-linea">Blog</a></li>
-                            <li><a href="{{ route('auth.login.form') }}" class="hover-linea">Iniciar sesión</a></li>
+                            @guest
+                                <li><a href="{{ route('auth.register.form') }}" class="hover-linea">Registrarse</a></li>
+                                <li><a href="{{ route('auth.login.form') }}" class="hover-linea">Iniciar sesión</a></li>
+                            @endguest
                         </ul>
                     </nav>
                     <address class="mt-3 not-italic text-tinta-suave">

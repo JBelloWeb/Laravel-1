@@ -67,9 +67,8 @@
         </form>
 
         <p class="mt-4 text-center text-sm text-tinta-suave">
-            ¿Todavía no tenés cuenta? Escribinos a
-            <a href="mailto:hola@libreriasempere.test" class="font-semibold text-arcilla hover-linea">hola@libreriasempere.test</a>
-            y te damos de alta.
+            ¿Todavía no tenés cuenta?
+            <a href="{{ route('auth.register.form') }}" class="font-semibold text-arcilla hover-linea">Registrate</a>
         </p>
     </div>
 </x-layouts.main>
