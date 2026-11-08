@@ -95,6 +95,46 @@ class AdminPostCrudTest extends TestCase
         ]);
     }
 
+    public function test_el_form_de_edicion_carga(): void
+    {
+        $post = $this->crearEntrada();
+        $categoria = Category::create(['name' => 'Novedades', 'slug' => 'novedades']);
+        $post->categories()->attach($categoria->category_id);
+
+        $this->actingAs($this->admin())
+            ->get(route('admin.posts.edit', ['id' => $post->post_id]))
+            ->assertOk()
+            ->assertSee($post->title);
+    }
+
+    public function test_no_acepta_fecha_pasada(): void
+    {
+        $this->actingAs($this->admin())
+            ->post(route('admin.posts.store'), [
+                'title' => 'Entrada vieja',
+                'summary' => 'Resumen.',
+                'body' => 'Cuerpo.',
+                'published_at' => now()->subDay()->toDateString(),
+            ])
+            ->assertSessionHasErrors('published_at');
+
+        $this->assertDatabaseCount('posts', 0);
+    }
+
+    public function test_una_entrada_programada_no_se_ve_en_el_blog(): void
+    {
+        $post = Post::create([
+            'title' => 'Entrada del futuro',
+            'summary' => 'Resumen.',
+            'body' => 'Cuerpo.',
+            'published' => true,
+            'published_at' => now()->addWeek()->toDateString(),
+        ]);
+
+        $this->get(route('posts.index'))->assertDontSee($post->title);
+        $this->get(route('posts.show', ['id' => $post->post_id]))->assertNotFound();
+    }
+
     public function test_eliminar_pide_confirmacion_y_despues_borra(): void
     {
         $post = $this->crearEntrada();

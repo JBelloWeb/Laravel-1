@@ -14,7 +14,7 @@ class PostsController extends Controller
     public function index(): View
     {
         $posts = Post::with('categories')
-            ->where('published', true)
+            ->visible()
             ->latest('published_at')
             ->paginate(9);
 
@@ -28,10 +28,11 @@ class PostsController extends Controller
     {
         $post = Post::with(['categories', 'user'])->findOrFail($id);
 
-        // Los borradores no se ven: 404 para el público en general,
+        // Borradores y programadas: 404 para el público,
         // pero el admin del panel puede previsualizar (botón "Ver").
+        $esVisible = $post->published && ! $post->isScheduled();
         $esAdmin = Auth::check() && Auth::user()->role === 'admin';
-        abort_unless($post->published || $esAdmin, 404);
+        abort_unless($esVisible || $esAdmin, 404);
 
         return view('posts.show', compact('post'));
     }

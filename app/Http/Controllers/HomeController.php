@@ -15,7 +15,7 @@ class HomeController extends Controller
     {
         $featuredBooks = Book::where('featured', true)->latest()->get();
 
-        $latestPosts = Post::where('published', true)
+        $latestPosts = Post::visible()
             ->latest('published_at')
             ->take(3)
             ->get();

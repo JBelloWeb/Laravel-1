@@ -79,10 +79,11 @@
             type="date"
             id="published_at"
             name="published_at"
-            value="{{ old('published_at', $post?->published_at?->format('Y-m-d')) }}"
+            value="{{ old('published_at', $post?->published_at?->format('Y-m-d') ?? now()->format('Y-m-d')) }}"
             @class(['mt-1 w-full border border-tinta/30 px-3 py-2', 'border-red-500' => $errors->has('published_at')])
-            aria-describedby="error-published_at"
+            aria-describedby="error-published_at help-published_at"
         >
+        <p id="help-published_at" class="mt-1 text-xs text-tinta-suave">Si elegís una fecha futura, la entrada se publica ese día.</p>
         @error('published_at')
             <p id="error-published_at" class="mt-1 text-sm text-red-700" role="alert">{{ $message }}</p>
         @enderror

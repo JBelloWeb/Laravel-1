@@ -41,7 +41,11 @@
                                 {{ $post->title }}
                             </th>
                             <td class="px-4 py-3">
-                                @if ($post->published)
+                                @if ($post->isScheduled())
+                                    <span class="bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-800">
+                                        Programada
+                                    </span>
+                                @elseif ($post->published)
                                     <span class="bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-800">
                                         Publicada
                                     </span>

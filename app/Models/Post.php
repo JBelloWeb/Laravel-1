@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -19,12 +20,8 @@ class Post extends Model
 {
     use HasFactory;
 
-    /** La tabla usa una clave primaria con nombre, no "id". */
     protected $primaryKey = 'post_id';
 
-    /**
-     * @var list<string>
-     */
     protected $fillable = [
         'title',
         'summary',
@@ -40,8 +37,6 @@ class Post extends Model
      * - published como booleano real (true/false), no "0"/"1".
      * - published_at como fecha (Carbon): las vistas usan
      *   ->format('d/m/Y') y ->translatedFormat(...).
-     *
-     * @return array<string, string>
      */
     protected function casts(): array
     {
@@ -52,11 +47,32 @@ class Post extends Model
     }
 
     /**
+     * Entradas que el público puede ver: publicadas y con fecha
+     * de hoy o anterior (las de fecha futura quedan programadas).
+     *
+     * @param  Builder<Post>  $query
+     * @return Builder<Post>
+     */
+    public function scopeVisible(Builder $query): Builder
+    {
+        return $query->where('published', true)
+            ->whereDate('published_at', '<=', now()->toDateString());
+    }
+
+    /**
+     * Indica si la entrada está publicada pero con fecha futura.
+     */
+    public function isScheduled(): bool
+    {
+        return $this->published
+            && $this->published_at !== null
+            && $this->published_at->isFuture();
+    }
+
+    /**
      * Relación: la entrada la escribió un usuario (N:1).
      * En la vista se usa como $post->user?->name (si el usuario
      * fue borrado, muestra "Equipo Sempere").
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\User, \App\Models\Post>
      */
     public function user(): BelongsTo
     {
@@ -71,8 +87,6 @@ class Post extends Model
      * Parámetros de belongsToMany(qué modelo, tabla pivote,
      * columna que apunta a ESTE modelo, columna que apunta al otro):
      *   Post -> category_post(post_id, category_id)
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Category, \App\Models\Post>
      */
     public function categories(): BelongsToMany
     {
