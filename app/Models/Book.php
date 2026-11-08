@@ -20,7 +20,6 @@ class Book extends Model
 {
     use HasFactory;
 
-    /** La tabla usa una clave primaria con nombre, no "id". */
     protected $primaryKey = 'book_id';
 
     /**
@@ -44,8 +43,6 @@ class Book extends Model
      * Relación: cada libro pertenece a una editorial (N:1).
      * Hay que pasar la columna FK porque no sigue la convención
      * (sería book_publisher_id, pero la migración usa publisher_id).
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\Publisher, \App\Models\Book>
      */
     public function publisher(): BelongsTo
     {
@@ -54,12 +51,18 @@ class Book extends Model
 
     /**
      * Relación: un libro recibe muchas reseñas (1:N).
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Review, \App\Models\Book>
      */
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class, 'book_id');
+    }
+
+    /**
+     * Relación: las veces que el libro aparece en compras (1:N).
+     */
+    public function orderItems(): HasMany
+    {
+        return $this->hasMany(OrderItem::class, 'book_id');
     }
 
     /**
@@ -70,8 +73,6 @@ class Book extends Model
      * - Al leerlo lo devuelve en pesos (1899.00), que es lo que
      *   usan las vistas con number_format($book->price, 2, ...).
      * - Si alguien asigna 1899, lo guarda como 189900.
-     *
-     * @return Attribute<int, int|float>
      */
     protected function price(): Attribute
     {

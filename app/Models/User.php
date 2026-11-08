@@ -42,8 +42,6 @@ class User extends Authenticatable
      * Relación: un usuario escribe muchas entradas del blog (1:N).
      * user_id en posts es anulable (nullOnDelete): si borramos al
      * usuario, la entrada queda sin autor en lugar de borrarse.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Post, \App\Models\User>
      */
     public function posts(): HasMany
     {
@@ -54,8 +52,6 @@ class User extends Authenticatable
      * Relación: un usuario deja muchas reseñas, una por libro (1:N
      * resuelto sobre la tabla reviews, que además tiene unique de
      * book_id + user_id).
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Review, \App\Models\User>
      */
     public function reviews(): HasMany
     {
@@ -63,9 +59,15 @@ class User extends Authenticatable
     }
 
     /**
+     * Relación: un usuario tiene muchas compras (1:N).
+     */
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class, 'user_id');
+    }
+
+    /**
      * Conversión de tipos al leer/escribir atributos.
-     *
-     * @return array<string, string>
      */
     protected function casts(): array
     {

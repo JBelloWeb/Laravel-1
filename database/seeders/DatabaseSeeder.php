@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
             PostSeeder::class,
             CategoryPostSeeder::class,
             ReviewSeeder::class,
+            OrderSeeder::class,
         ]);
     }
 }

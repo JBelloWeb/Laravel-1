@@ -13,7 +13,8 @@ class UserSeeder extends Seeder
      * Run the database seeds.
      *
      * Cargamos un usuario administrador (para ingresar al panel /admin)
-     * y dos usuarios comunes que dejan reseñas en los libros.
+     * y tres usuarios comunes: dos con reseñas y compras, y uno sin
+     * compras (para ver el caso vacío en el detalle del admin).
      */
     public function run(): void
     {
@@ -41,6 +42,15 @@ class UserSeeder extends Seeder
                 'id' => 3,
                 'name' => 'Martín Gómez',
                 'email' => 'martin@correo.test',
+                'password' => Hash::make('password'),
+                'role' => 'cliente',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'id' => 4,
+                'name' => 'Sofía Ruiz',
+                'email' => 'sofia@correo.test',
                 'password' => Hash::make('password'),
                 'role' => 'cliente',
                 'created_at' => now(),
