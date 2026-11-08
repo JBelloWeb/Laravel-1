@@ -4,14 +4,6 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/*
-    Entradas del blog / novedades / noticias.
-
-    La consigna exige al menos 5 campos (sin contar PK ni fechas de Laravel):
-    title, summary, body, cover, published, published_at, user_id.
-
-    user_id es el autor de la entrada (relación N:1 con users).
-*/
 return new class extends Migration
 {
     /**

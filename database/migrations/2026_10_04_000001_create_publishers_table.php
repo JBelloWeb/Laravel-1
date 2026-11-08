@@ -4,13 +4,6 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/*
-    Editoriales (1 a N con los libros).
-
-    Relación: una editorial puede publicar muchos libros, y un libro pertenece
-    a una sola editorial. Esta tabla es una "relación extra" respecto a los
-    mínimos que pide la consigna.
-*/
 return new class extends Migration
 {
     /**

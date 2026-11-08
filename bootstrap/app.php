@@ -12,12 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Redirigimos a los usuarios no autenticados al formulario de login
-        // propio (la consigna prohíbe usar la interfaz de Laravel).
         $middleware->redirectGuestsTo(fn () => route('auth.login.form'));
 
-        // Alias del middleware propio que protege el panel de administración.
-        // Verifica que el usuario autenticado tenga el rol "admin".
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
         ]);

@@ -7,14 +7,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Protege el panel de administración (/admin).
- *
- * Se registra con el alias "admin" en bootstrap/app.php y se
- * aplica junto con "auth" en el grupo de rutas:
- *   ->middleware(['auth', 'admin'])
- *
- * Orden: "auth" ya garantizó que haya sesión iniciada; acá solo
- * verificamos que el rol sea 'admin'.
+ * Deja pasar solo a los usuarios con rol admin.
  */
 class EnsureUserIsAdmin
 {
@@ -27,7 +20,6 @@ class EnsureUserIsAdmin
     {
         $user = $request->user();
 
-        // Defensa simple: si no hay usuario o no es admin, no pasa.
         if ($user === null || $user->role !== 'admin') {
             return redirect()
                 ->route('index')

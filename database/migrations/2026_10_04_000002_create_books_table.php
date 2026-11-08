@@ -4,12 +4,6 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/*
-    Libros: el producto a la venta de la librería.
-
-    La consigna exige al menos 5 campos (sin contar PK ni fechas de Laravel):
-    title, author, publisher_id, isbn, price, synopsis, stock, cover, featured.
-*/
 return new class extends Migration
 {
     /**
