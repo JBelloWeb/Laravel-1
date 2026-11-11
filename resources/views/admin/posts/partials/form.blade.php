@@ -31,7 +31,6 @@
         type="text"
         id="title"
         name="title"
-        maxlength="150"
         value="{{ old('title', $post?->title) }}"
         @class(['mt-1 w-full border border-tinta/30 px-3 py-2', 'border-red-500' => $errors->has('title')])
         aria-describedby="error-title"
@@ -47,7 +46,6 @@
         id="summary"
         name="summary"
         rows="2"
-        maxlength="255"
         @class(['mt-1 w-full border border-tinta/30 px-3 py-2', 'border-red-500' => $errors->has('summary')])
         aria-describedby="error-summary help-summary"
     >{{ old('summary', $post?->summary) }}</textarea>

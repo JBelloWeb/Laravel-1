@@ -7,7 +7,7 @@
             Registrate para dejar reseñas de los libros.
         </p>
 
-        <form action="{{ route('auth.register.process') }}" method="post" class="mt-6 border border-tinta/20 p-6">
+        <form action="{{ route('auth.register.process') }}" method="post" class="mt-6 border border-tinta/20 p-6" novalidate>
             @csrf
 
             @if ($errors->any())

@@ -7,7 +7,7 @@
             Accedé con tu cuenta para reseñar libros y, si sos administrador, entrar al panel.
         </p>
 
-        <form action="{{ route('auth.login.process') }}" method="post" class="mt-6 border border-tinta/20 p-6">
+        <form action="{{ route('auth.login.process') }}" method="post" class="mt-6 border border-tinta/20 p-6" novalidate>
             @csrf
 
             @if ($errors->any())

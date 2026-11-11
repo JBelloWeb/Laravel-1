@@ -11,6 +11,7 @@
         method="post"
         enctype="multipart/form-data"
         class="mt-6 max-w-3xl border border-tinta/20 bg-white p-6"
+        novalidate
     >
         @csrf
 

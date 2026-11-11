@@ -70,6 +70,7 @@
                 action="{{ route('reviews.store', ['id' => $book->book_id]) }}"
                 method="post"
                 class="mt-6 border border-tinta/20 p-5"
+                novalidate
             >
                 @csrf
 
