@@ -13,7 +13,7 @@
             Todavía no hiciste compras.
         </p>
     @else
-        <div class="mt-8 overflow-x-auto border border-tinta/20 bg-white">
+        <div class="relative mt-8 overflow-x-auto border border-tinta/20 bg-white">
             <table class="w-full text-left text-sm">
                 <caption class="sr-only">Historial de compras</caption>
                 <thead class="border-b border-tinta/10 bg-papel-hondo text-xs font-semibold uppercase tracking-wide text-tinta-suave">

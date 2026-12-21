@@ -22,7 +22,7 @@
             <a href="{{ route('books.index') }}" class="btn-solido mt-4 inline-block px-5 py-2">Ver el catálogo</a>
         </section>
     @else
-        <div class="mt-8 overflow-x-auto border border-tinta/20 bg-white">
+        <div class="relative mt-8 overflow-x-auto border border-tinta/20 bg-white">
             <table class="w-full text-left text-sm">
                 <caption class="sr-only">Libros en tu carrito</caption>
                 <thead class="border-b border-tinta/10 bg-papel-hondo text-xs font-semibold uppercase tracking-wide text-tinta-suave">
