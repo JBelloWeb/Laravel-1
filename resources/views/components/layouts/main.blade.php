@@ -80,6 +80,17 @@
                     @auth
                         <li>
                             <a
+                                href="{{ route('cart.index') }}"
+                                @class(['hover-linea', 'text-arcilla' => request()->routeIs('cart.*')])
+                                @if (request()->routeIs('cart.*')) aria-current="page" @endif
+                            >
+                                Carrito
+                                <span class="ml-1 bg-arcilla px-1.5 py-0.5 text-xs text-papel">{{ $cartCount }}</span>
+                                <span class="sr-only">libros</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
                                 href="{{ route('profile.show') }}"
                                 @class(['hover-linea', 'text-arcilla' => request()->routeIs('profile.*', 'orders.*')])
                                 @if (request()->routeIs('profile.*', 'orders.*')) aria-current="page" @endif

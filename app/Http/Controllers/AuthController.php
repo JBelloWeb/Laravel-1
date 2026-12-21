@@ -39,8 +39,10 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
+        $home = Auth::user()->role === 'admin' ? 'admin.home' : 'index';
+
         return redirect()
-            ->route(Auth::user()->role === 'admin' ? 'admin.home' : 'index')
+            ->intended(route($home))
             ->with('feedback.message', '¡Hola de nuevo, ' . Auth::user()->name . '!')
             ->with('feedback.type', 'success');
     }

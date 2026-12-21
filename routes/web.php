@@ -51,6 +51,29 @@ Route::middleware('auth')->group(function () {
     Route::get('/perfil/compras/{id}', [\App\Http\Controllers\OrdersController::class, 'show'])
         ->whereNumber('id')
         ->name('orders.show');
+
+    Route::get('/carrito', [\App\Http\Controllers\CartController::class, 'index'])
+        ->name('cart.index');
+    Route::post('/carrito/agregar/{id}', [\App\Http\Controllers\CartController::class, 'store'])
+        ->whereNumber('id')
+        ->name('cart.store');
+    Route::post('/carrito/{id}/actualizar', [\App\Http\Controllers\CartController::class, 'update'])
+        ->whereNumber('id')
+        ->name('cart.update');
+    Route::post('/carrito/{id}/quitar', [\App\Http\Controllers\CartController::class, 'destroy'])
+        ->whereNumber('id')
+        ->name('cart.destroy');
+    Route::post('/carrito/vaciar', [\App\Http\Controllers\CartController::class, 'clear'])
+        ->name('cart.clear');
+
+    Route::post('/compra', [\App\Http\Controllers\CheckoutController::class, 'store'])
+        ->name('checkout.store');
+    Route::post('/compra/{id}/pagar', [\App\Http\Controllers\CheckoutController::class, 'pay'])
+        ->whereNumber('id')
+        ->name('checkout.pay');
+    Route::get('/compra/{result}', [\App\Http\Controllers\CheckoutController::class, 'result'])
+        ->whereIn('result', ['exito', 'pendiente', 'error'])
+        ->name('checkout.result');
 });
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {

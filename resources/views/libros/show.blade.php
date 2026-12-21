@@ -53,6 +53,20 @@
                 </dd>
             </dl>
 
+            @if ($book->stock > 0)
+                @auth
+                    <form action="{{ route('cart.store', ['id' => $book->book_id]) }}" method="post" class="mt-6">
+                        @csrf
+                        <button type="submit" class="btn-solido px-6 py-3">Agregar al carrito</button>
+                    </form>
+                @else
+                    <p class="mt-6 border-l-4 border-tinta/40 bg-papel-hondo px-4 py-3 text-sm text-tinta-suave">
+                        <a href="{{ route('auth.login.form') }}" class="font-semibold text-arcilla hover-linea">Iniciá sesión</a>
+                        para comprar este libro.
+                    </p>
+                @endauth
+            @endif
+
             <section aria-labelledby="sinopsis-titulo" class="mt-6">
                 <h2 id="sinopsis-titulo" class="font-display text-xl font-semibold">Sinopsis</h2>
                 <div class="texto-largo mt-2 text-tinta-suave">
