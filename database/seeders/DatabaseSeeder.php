@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             CategoryPostSeeder::class,
             ReviewSeeder::class,
             OrderSeeder::class,
+            CartItemSeeder::class,
         ]);
     }
 }

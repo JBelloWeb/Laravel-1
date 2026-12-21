@@ -67,6 +67,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Relación: los libros que el usuario tiene en el carrito (1:N).
+     */
+    public function cartItems(): HasMany
+    {
+        return $this->hasMany(CartItem::class, 'user_id');
+    }
+
+    /**
      * Conversión de tipos al leer/escribir atributos.
      */
     protected function casts(): array

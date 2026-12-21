@@ -21,7 +21,7 @@ return new class extends Migration
 
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
 
-            $table->string('status', 20)->default('pagada'); // pagada | enviada | entregada
+            $table->string('status', 20)->default('pagada'); // pendiente | pagada | enviada | entregada | rechazada
             $table->unsignedInteger('total');
             $table->timestamp('paid_at')->nullable();
 

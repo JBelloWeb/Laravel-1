@@ -66,6 +66,14 @@ class Book extends Model
     }
 
     /**
+     * Relación: los carritos en los que está el libro (1:N).
+     */
+    public function cartItems(): HasMany
+    {
+        return $this->hasMany(CartItem::class, 'book_id');
+    }
+
+    /**
      * Accessor/Mutator del precio.
      *
      * - Se guarda en centavos (189900) para evitar errores de
