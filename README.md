@@ -1,9 +1,9 @@
-# Librería Sempere — Parcial 2 (Portales y Comercio Electrónico)
+# Librería Sempere — Final (Portales y Comercio Electrónico)
 
 Web de una librería con dos partes:
 
-- **Sitio**: home, listado y detalle de libros con reseñas, blog de novedades, registro e inicio de sesión.
-- **Admin** (`/admin`): ABM de las entradas del blog y listado de usuarios con el detalle de sus compras.
+- **Sitio**: home, listado y detalle de libros con reseñas, blog de novedades, registro e inicio de sesión, perfil con historial de compras, carrito y pago con Mercado Pago (sandbox).
+- **Admin** (`/admin`): dashboard con estadísticas de ventas, ABM de las entradas del blog y listado de usuarios con el detalle de sus compras.
 
 **Alumno:** Juan Ignacio Peralta Bello · **Docente:** Santiago Gallino · **Comisión:** DWN4AP · 2026.
 
@@ -31,12 +31,25 @@ El sitio queda en http://localhost:8000. La conexión del `.env.example` usa MyS
 
 ## Usuarios de prueba
 
-| Rol | Email | Contraseña | Compras |
+| Rol | Email | Contraseña | Datos |
 |---|---|---|---|
 | Administrador | `admin@libreriasempere.test` | `password` | — |
-| Cliente | `lucia@correo.test` | `password` | 2 |
-| Cliente | `martin@correo.test` | `password` | 1 |
-| Cliente | `sofia@correo.test` | `password` | 0 |
+| Cliente | `lucia@correo.test` | `password` | 3 compras (una pendiente) y carrito con 2 libros |
+| Cliente | `martin@correo.test` | `password` | 3 compras y carrito con 1 libro |
+| Cliente | `sofia@correo.test` | `password` | Sin compras |
+
+## Pagos con Mercado Pago (sandbox)
+
+1. Creá una aplicación de Checkout Pro en https://www.mercadopago.com.ar/developers/panel/app
+2. Copiá el Access Token de las **credenciales de prueba** en `.env`:
+
+       MERCADOPAGO_ACCESS_TOKEN=TEST-...
+       MERCADOPAGO_SANDBOX=true
+
+3. Creá un usuario de prueba **comprador** y usalo para pagar (en una ventana de incógnito).
+4. Tarjeta: Mastercard `5031 7557 3453 0604`, CVV `123`, vencimiento `11/30`, DNI `12345678`.
+   Titular `APRO` → aprobado · `OTHE` → rechazado · `CONT` → pendiente.
+5. Después de pagar, tocá **Volver al sitio**: la compra se actualiza consultando el pago a Mercado Pago.
 
 ## Base de datos
 
@@ -44,7 +57,8 @@ El sitio queda en http://localhost:8000. La conexión del `.env.example` usa MyS
 - `publishers` y `books` (1:N)
 - `posts`, `categories` y `category_post` (N:N)
 - `reviews`: reseñas de los usuarios sobre los libros
-- `orders` y `order_items`: compras de los usuarios, cargadas desde los seeders
+- `orders` y `order_items`: compras de los usuarios, con el estado y los datos del pago
+- `cart_items`: carrito de cada usuario (N:N entre `users` y `books`, con cantidad)
 
 ## Tests
 
