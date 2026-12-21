@@ -41,15 +41,15 @@ El sitio queda en http://localhost:8000. La conexión del `.env.example` usa MyS
 ## Pagos con Mercado Pago (sandbox)
 
 1. Creá una aplicación de Checkout Pro en https://www.mercadopago.com.ar/developers/panel/app
-2. Copiá el Access Token de las **credenciales de prueba** en `.env`:
+2. Copiá el Access Token de las **credenciales de prueba** en `.env`, tal como aparece en el panel (empieza con `APP_USR-` o con `TEST-`):
 
-       MERCADOPAGO_ACCESS_TOKEN=TEST-...
-       MERCADOPAGO_SANDBOX=true
+       MERCADOPAGO_ACCESS_TOKEN=
+       MERCADOPAGO_SANDBOX=false
 
 3. Creá un usuario de prueba **comprador** y usalo para pagar (en una ventana de incógnito).
 4. Tarjeta: Mastercard `5031 7557 3453 0604`, CVV `123`, vencimiento `11/30`, DNI `12345678`.
    Titular `APRO` → aprobado · `OTHE` → rechazado · `CONT` → pendiente.
-5. Después de pagar, tocá **Volver al sitio**: la compra se actualiza consultando el pago a Mercado Pago.
+5. Después de pagar, volvé al sitio y entrá a **Mis compras**: la compra se actualiza consultando el pago a Mercado Pago. El botón "Volver al sitio" solo aparece si `APP_URL` es `https`, así que en `localhost` hay que volver a mano.
 
 ## Base de datos
 

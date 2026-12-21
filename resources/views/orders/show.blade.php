@@ -41,6 +41,7 @@
             <form action="{{ route('checkout.pay', ['id' => $order->order_id]) }}" method="post" class="mt-6">
                 @csrf
                 <button type="submit" class="btn-solido px-6 py-3">Pagar con Mercado Pago</button>
+                <p class="mt-2 text-sm text-tinta-suave">¿Ya la pagaste? Volvé a esta página después de pagar y se actualiza el estado.</p>
             </form>
         @endif
     </article>

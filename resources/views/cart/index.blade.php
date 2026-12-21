@@ -98,7 +98,7 @@
                     @csrf
                     <button type="submit" class="btn-solido px-6 py-3">Pagar con Mercado Pago</button>
                 </form>
-                <p class="mt-2 text-sm text-tinta-suave">Vas a completar el pago en Mercado Pago (modo de prueba).</p>
+                <p class="mt-2 text-sm text-tinta-suave">Vas a completar el pago en Mercado Pago (modo de prueba). Al terminar, volvé a <strong>Mis compras</strong> para ver el estado.</p>
             </div>
         </div>
     @endif

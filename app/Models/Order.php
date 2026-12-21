@@ -33,7 +33,7 @@ class Order extends Model
 
     protected $primaryKey = 'order_id';
 
-    protected $fillable = ['user_id', 'status', 'total', 'paid_at', 'preference_id', 'payment_id'];
+    protected $fillable = ['user_id', 'status', 'total', 'paid_at', 'payment_reference', 'preference_id', 'payment_id'];
 
     protected function casts(): array
     {
@@ -70,6 +70,14 @@ class Order extends Model
     public function isPending(): bool
     {
         return $this->status === self::STATUS_PENDING;
+    }
+
+    /**
+     * Indica si la compra todavía puede pasar a pagada.
+     */
+    public function canBePaid(): bool
+    {
+        return in_array($this->status, [self::STATUS_PENDING, self::STATUS_REJECTED], true);
     }
 
     /**

@@ -4,15 +4,23 @@ namespace App\Http\Controllers;
 
 use App\Models\Book;
 use App\Models\CartItem;
+use App\Services\OrderService;
 use Illuminate\Http\Request;
 
 class CartController extends Controller
 {
+    public function __construct(private OrderService $orderService)
+    {
+    }
+
     /**
      * Muestra el carrito del usuario con el total.
      */
     public function index(Request $request)
     {
+        // Si volvió después de pagar, el carrito ya tiene que estar vacío.
+        $this->orderService->syncUserPayments($request->user());
+
         $items = $request->user()->cartItems()->with('book')->get();
 
         return view('cart.index', [

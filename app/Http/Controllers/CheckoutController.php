@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Services\MercadoPagoService;
 use App\Services\OrderService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class CheckoutController extends Controller
 {
@@ -53,6 +54,13 @@ class CheckoutController extends Controller
             ->where('status', Order::STATUS_PENDING)
             ->findOrFail($id);
 
+        // Si ya la pagó, no se la vuelve a cobrar.
+        $this->orderService->syncPayment($order);
+
+        if (! $order->isPending()) {
+            return redirect()->route('orders.show', ['id' => $order->order_id]);
+        }
+
         return $this->redirectToPayment($order);
     }
 
@@ -61,24 +69,11 @@ class CheckoutController extends Controller
      */
     public function result(Request $request, string $result)
     {
-        $orderId = (string) $request->query('external_reference');
-        abort_unless(ctype_digit($orderId), 404);
+        $order = $request->user()->orders()
+            ->where('payment_reference', (string) $request->query('external_reference'))
+            ->firstOrFail();
 
-        $order = $request->user()->orders()->findOrFail((int) $orderId);
-
-        $paymentId = (string) $request->query('payment_id');
-
-        if (ctype_digit($paymentId)) {
-            try {
-                $status = $this->mercadoPago->findPaymentStatus($paymentId, $order);
-
-                if ($status !== null) {
-                    $this->orderService->applyPaymentStatus($order, $paymentId, $status);
-                }
-            } catch (\Throwable $th) {
-                report($th);
-            }
-        }
+        $this->orderService->syncPayment($order);
 
         return view('checkout.result', [
             'order' => $order->fresh('items.book'),
@@ -91,6 +86,10 @@ class CheckoutController extends Controller
      */
     private function redirectToPayment(Order $order)
     {
+        if ($order->payment_reference === null) {
+            $order->update(['payment_reference' => (string) Str::uuid()]);
+        }
+
         try {
             $preference = $this->mercadoPago->createPreference($order);
         } catch (\Throwable $th) {

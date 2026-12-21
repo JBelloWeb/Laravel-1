@@ -7,6 +7,7 @@ use App\Models\OrderItem;
 use MercadoPago\Client\Payment\PaymentClient;
 use MercadoPago\Client\Preference\PreferenceClient;
 use MercadoPago\MercadoPagoConfig;
+use MercadoPago\Net\MPSearchRequest;
 
 /**
  * Conexión con Mercado Pago (Checkout Pro).
@@ -17,6 +18,8 @@ class MercadoPagoService
     {
         MercadoPagoConfig::setAccessToken((string) config('services.mercadopago.access_token'));
         MercadoPagoConfig::setRuntimeEnviroment(MercadoPagoConfig::LOCAL);
+        MercadoPagoConfig::setConnectionTimeout(5000);
+        MercadoPagoConfig::setMaxRetries(1);
     }
 
     /**
@@ -38,7 +41,8 @@ class MercadoPagoService
                 'unit_price' => (float) $item->unit_price,
                 'currency_id' => 'ARS',
             ])->values()->all(),
-            'external_reference' => (string) $order->order_id,
+            'external_reference' => $order->payment_reference,
+            // Mercado Pago solo muestra "Volver al sitio" si estas URLs son https.
             'back_urls' => [
                 'success' => route('checkout.result', ['result' => 'exito']),
                 'pending' => route('checkout.result', ['result' => 'pendiente']),
@@ -56,19 +60,32 @@ class MercadoPagoService
     }
 
     /**
-     * Consulta un pago y devuelve su estado (approved, pending, rejected…).
-     * Devuelve null si el pago no corresponde a la compra.
+     * Busca los pagos de una compra y devuelve el aprobado o, si no hay
+     * ninguno, el más reciente. Devuelve null si todavía no se intentó pagar.
+     *
+     * @return array{id: string, status: string}|null
      *
      * @throws \MercadoPago\Exceptions\MPApiException
      */
-    public function findPaymentStatus(string $paymentId, Order $order): ?string
+    public function findPayment(Order $order): ?array
     {
-        $payment = (new PaymentClient())->get((int) $paymentId);
-
-        if ((string) $payment->external_reference !== (string) $order->order_id) {
+        if ($order->payment_reference === null) {
             return null;
         }
 
-        return $payment->status;
+        $search = (new PaymentClient())->search(new MPSearchRequest(30, 0, [
+            'external_reference' => $order->payment_reference,
+            'sort' => 'date_created',
+            'criteria' => 'desc',
+        ]));
+
+        $payments = collect($search->results)
+            ->filter(fn ($payment) => $payment->external_reference === $order->payment_reference);
+
+        $payment = $payments->firstWhere('status', 'approved') ?? $payments->first();
+
+        return $payment === null
+            ? null
+            : ['id' => (string) $payment->id, 'status' => $payment->status];
     }
 }
