@@ -36,6 +36,23 @@ Route::post('/libros/{id}/resenar', [\App\Http\Controllers\ReviewController::cla
     ->middleware('auth')
     ->name('reviews.store');
 
+Route::middleware('auth')->group(function () {
+    Route::get('/perfil', [\App\Http\Controllers\ProfileController::class, 'show'])
+        ->name('profile.show');
+    Route::get('/perfil/editar', [\App\Http\Controllers\ProfileController::class, 'edit'])
+        ->name('profile.edit');
+    Route::post('/perfil/editar', [\App\Http\Controllers\ProfileController::class, 'update'])
+        ->name('profile.update');
+    Route::post('/perfil/contrasena', [\App\Http\Controllers\ProfileController::class, 'updatePassword'])
+        ->name('profile.password.update');
+
+    Route::get('/perfil/compras', [\App\Http\Controllers\OrdersController::class, 'index'])
+        ->name('orders.index');
+    Route::get('/perfil/compras/{id}', [\App\Http\Controllers\OrdersController::class, 'show'])
+        ->whereNumber('id')
+        ->name('orders.show');
+});
+
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/', [\App\Http\Controllers\Admin\HomeController::class, 'index'])
         ->name('home');

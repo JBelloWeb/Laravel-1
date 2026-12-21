@@ -78,6 +78,13 @@
                     </li>
 
                     @auth
+                        <li>
+                            <a
+                                href="{{ route('profile.show') }}"
+                                @class(['hover-linea', 'text-arcilla' => request()->routeIs('profile.*', 'orders.*')])
+                                @if (request()->routeIs('profile.*', 'orders.*')) aria-current="page" @endif
+                            >Mi perfil</a>
+                        </li>
                         @if (auth()->user()->role === 'admin')
                             <li>
                                 <a
